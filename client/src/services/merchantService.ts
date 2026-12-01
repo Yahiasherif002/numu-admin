@@ -396,6 +396,44 @@ export function pauseBilling(tenantId: string, paused: boolean, reason: string):
   });
 }
 
+export interface MerchantMessage {
+  title: string;
+  body: string;
+  /** Adds a chat button to the hub card. Any spelling of a number. */
+  whatsapp?: string | null;
+}
+
+/**
+ * A message shown in the merchant hub as a card (and kept in the bell): to one
+ * merchant, or to every live merchant when `tenant_id` is left out.
+ */
+export function sendMerchantMessage(
+  body: MerchantMessage & { tenant_id?: string },
+): Promise<{ sent: number }> {
+  return apiClient("/admin/merchants/messages", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+/** The message every new merchant gets on their first store; null when off. */
+export function getWelcomeMessage(): Promise<{ message: MerchantMessage | null }> {
+  return apiClient("/admin/merchants/welcome-message");
+}
+
+export function saveWelcomeMessage(
+  body: MerchantMessage,
+): Promise<{ message: MerchantMessage | null }> {
+  return apiClient("/admin/merchants/welcome-message", {
+    method: "PUT",
+    body: JSON.stringify(body),
+  });
+}
+
+export function endWelcomeMessage(): Promise<{ message: MerchantMessage | null }> {
+  return apiClient("/admin/merchants/welcome-message", { method: "DELETE" });
+}
+
 /**
  * A plan payment the merchant made outside the hub. Starts or extends the paid
  * period. `transfer_reference` is the reference printed on the receipt: one

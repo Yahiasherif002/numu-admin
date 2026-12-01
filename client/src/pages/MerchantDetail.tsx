@@ -25,6 +25,7 @@ import { DashboardLayoutSkeleton } from "@/components/DashboardLayoutSkeleton";
 import { ApiAccessPanel } from "@/components/merchants/ApiAccessPanel";
 import { ApiTokensPanel } from "@/components/merchants/ApiTokensPanel";
 import { EntitlementsPanel } from "@/components/merchants/EntitlementsPanel";
+import { MerchantMessageCard } from "@/components/merchants/MerchantMessageCard";
 import { WhatsAppTransportPanel } from "@/components/merchants/WhatsAppTransportPanel";
 import {
   AuditTimeline,
@@ -370,6 +371,12 @@ export default function MerchantDetail() {
           </div>
 
           <ControlsCard d={d} storeId={storeId} />
+
+          {d.tenant?.id ? (
+            <MerchantMessageCard
+              merchant={{ tenantId: d.tenant.id, storeName: d.store.name }}
+            />
+          ) : null}
 
           {d.tenant?.is_demo ? (
             <Card title="Demo lead" subtitle="Captured on the landing form">
