@@ -1,13 +1,17 @@
 /**
  * Notifications & campaigns — what the platform sent on merchants' behalf.
  *
- * Read-only. Merchants compose and schedule their own campaigns in the hub;
- * staff are here to see delivery and failure. Sending from the admin would
- * put NUMU's name on a message the merchant never wrote, so there is no
- * compose button and that is deliberate rather than unfinished.
+ * The campaign list is read-only. Merchants compose and schedule their own
+ * campaigns in the hub; staff are here to see delivery and failure. Sending
+ * one from the admin would put NUMU's name on a message the merchant never
+ * wrote, so the list has no compose button, and that is deliberate.
+ *
+ * The one thing staff do send from here is NUMU's own word to merchants
+ * (`MerchantMessageCard`): it lands in the merchant's hub, not with shoppers.
  */
 
 import DashboardLayout from "@/components/DashboardLayout";
+import { MerchantMessageCard } from "@/components/merchants/MerchantMessageCard";
 import {
   Badge,
   Card,
@@ -137,7 +141,7 @@ export default function Campaigns() {
   return (
     <DashboardLayout
       title="Notifications & campaigns"
-      subtitle="Outbound sends across every channel. Read-only — merchants compose their own."
+      subtitle="Outbound sends across every channel, and NUMU's own messages to merchants."
     >
       <div className="ak-metrics">
         <MetricCard
@@ -172,6 +176,8 @@ export default function Campaigns() {
           flat
         />
       </div>
+
+      <MerchantMessageCard />
 
       <Card flush>
         <FilterBar
