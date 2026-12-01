@@ -25,6 +25,7 @@ import { DashboardLayoutSkeleton } from "@/components/DashboardLayoutSkeleton";
 import { ApiAccessPanel } from "@/components/merchants/ApiAccessPanel";
 import { ApiTokensPanel } from "@/components/merchants/ApiTokensPanel";
 import { EntitlementsPanel } from "@/components/merchants/EntitlementsPanel";
+import { ThemeWorkspacePanel } from "@/components/merchants/ThemeWorkspacePanel";
 import { WhatsAppTransportPanel } from "@/components/merchants/WhatsAppTransportPanel";
 import {
   AuditTimeline,
@@ -494,6 +495,8 @@ export default function MerchantDetail() {
           <EntitlementsPanel tenantId={d.tenant?.id} />
 
           <WhatsAppTransportPanel storeId={storeId} storeName={d.store.name} />
+
+          <ThemeWorkspacePanel storeId={storeId} />
         </>
       ) : null}
 
